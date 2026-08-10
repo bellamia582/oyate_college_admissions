@@ -27,3 +27,18 @@ export const BrainstormOutputSchema = z.object({
 });
 
 export type BrainstormOutput = z.infer<typeof BrainstormOutputSchema>;
+
+export const LoginSchema = z.object({
+  email: z.email("Enter a valid email address"),
+  password: z.string().min(1, "Password is required"),
+});
+
+export const SignupSchema = z.object({
+  email: z.email("Enter a valid email address"),
+  password: z.string().min(8, "Password must be at least 8 characters"),
+});
+
+export const ToggleTimelineItemSchema = z.object({
+  itemId: z.string().min(1),
+  checked: z.boolean(),
+});
