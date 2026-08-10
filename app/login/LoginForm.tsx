@@ -13,14 +13,14 @@ export default function LoginForm() {
         type="email"
         placeholder="Email"
         required
-        className="rounded-lg border border-black/[.08] bg-white px-3 py-2 text-black dark:border-white/[.145] dark:bg-zinc-900 dark:text-zinc-50"
+        className="rounded-lg border border-black/[.08] bg-background px-3 py-2 text-black dark:border-white/[.145] dark:bg-zinc-900 dark:text-zinc-50"
       />
       <input
         name="password"
         type="password"
         placeholder="Password"
         required
-        className="rounded-lg border border-black/[.08] bg-white px-3 py-2 text-black dark:border-white/[.145] dark:bg-zinc-900 dark:text-zinc-50"
+        className="rounded-lg border border-black/[.08] bg-background px-3 py-2 text-black dark:border-white/[.145] dark:bg-zinc-900 dark:text-zinc-50"
       />
       {state?.error && <p className="text-sm text-red-600">{state.error}</p>}
       <button

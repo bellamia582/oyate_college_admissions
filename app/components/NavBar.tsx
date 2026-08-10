@@ -7,7 +7,6 @@ const NAV_LINKS = [
     href: "/program-info",
     label: "Program Info",
     items: [
-      { href: "/program-info", label: "Overview" },
       { href: "/program-info/schedule-help", label: "Schedule Help" },
       { href: "/program-info/newsletter", label: "Newsletter" },
     ],
@@ -50,7 +49,7 @@ const NAV_LINKS = [
 
 export default function NavBar({ userEmail }: { userEmail: string | null }) {
   return (
-    <nav className="relative z-20 flex w-full flex-wrap items-center gap-x-6 gap-y-2 border-b border-black/[.08] bg-white px-6 py-4 sm:px-16 dark:border-white/[.145] dark:bg-black">
+    <nav className="relative z-20 flex w-full flex-wrap items-center gap-x-6 gap-y-2 border-b border-black/[.08] bg-background px-6 py-4 sm:px-16 dark:border-white/[.145] dark:bg-black">
       <Link href="/">
         <Image
           src="/oyate-group.png"
@@ -70,7 +69,7 @@ export default function NavBar({ userEmail }: { userEmail: string | null }) {
             >
               {link.label}
             </Link>
-            <div className="invisible absolute left-0 top-full flex min-w-56 flex-col gap-1 rounded-lg border border-black/[.08] bg-white p-2 opacity-0 shadow-lg transition-opacity group-hover:visible group-hover:opacity-100 dark:border-white/[.145] dark:bg-zinc-900">
+            <div className="invisible absolute left-0 top-full flex min-w-56 flex-col gap-1 rounded-lg border border-black/[.08] bg-background p-2 opacity-0 shadow-lg transition-opacity group-hover:visible group-hover:opacity-100 dark:border-white/[.145] dark:bg-zinc-900">
               {link.items.map((item) => (
                 <Link
                   key={item.href}

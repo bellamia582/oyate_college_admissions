@@ -4,7 +4,7 @@ export default function ScheduleHelpPage() {
   return (
     <PagePlaceholder
       title="Schedule Help"
-      description="Book time with Nan for one-on-one support."
+      description="Below is a form to schedule an college advising session with Nan (program leader). Please look out for an email from Nan for confirmation."
     />
   );
 }

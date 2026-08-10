@@ -33,7 +33,6 @@ export default async function CollegeApplicationTimelinePage() {
         Timeline
       </h1>
       <p className="max-w-xl text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-        Key application dates and deadlines, mapped out month by month.
       </p>
       {!user && (
         <p className="text-sm text-zinc-500 dark:text-zinc-400">

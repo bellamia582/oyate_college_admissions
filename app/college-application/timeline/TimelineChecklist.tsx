@@ -39,7 +39,7 @@ export default function TimelineChecklist({
       {months.map(({ month, items }) => (
         <div
           key={month}
-          className="flex flex-col gap-3 rounded-lg border border-black/[.08] bg-white p-5 dark:border-white/[.145] dark:bg-zinc-900"
+          className="flex flex-col gap-3 rounded-lg border border-black/[.08] bg-background p-5 dark:border-white/[.145] dark:bg-zinc-900"
         >
           <span className="font-semibold text-black dark:text-zinc-50">
             {month}
