@@ -1,6 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Roboto_Mono } from "next/font/google";
 import { signOut } from "@/lib/actions/auth";
+
+const robotoMono = Roboto_Mono({ subsets: ["latin"] });
 
 const NAV_LINKS = [
   {
@@ -49,7 +52,9 @@ const NAV_LINKS = [
 
 export default function NavBar({ userEmail }: { userEmail: string | null }) {
   return (
-    <nav className="relative z-20 flex w-full flex-wrap items-center gap-x-6 gap-y-2 border-b border-black/[.08] bg-background px-6 py-4 sm:px-16 dark:border-white/[.145] dark:bg-black">
+    <nav
+      className={`${robotoMono.className} relative z-20 flex w-full flex-wrap items-center gap-x-6 gap-y-2 border-b border-black/[.08] bg-background px-6 py-4 sm:px-16 dark:border-white/[.145] dark:bg-black`}
+    >
       <Link href="/">
         <Image
           src="/oyate-group.png"

@@ -1,5 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Roboto_Mono, Nunito } from "next/font/google";
+
+const robotoMono = Roboto_Mono({ subsets: ["latin"] });
+const nunito = Nunito({ subsets: ["latin"] });
 
 const RESOURCE_SECTIONS = [
   { title: "College Application Timeline", description: "Key dates and deadlines, mapped out" },
@@ -9,6 +13,19 @@ const RESOURCE_SECTIONS = [
   { title: "Standardized Testing", description: "Signing up, test dates, and how to prepare" },
   { title: "Professional Development", description: "Building a resume and a LinkedIn" },
 ];
+
+// One node per RESOURCE_SECTIONS entry, arranged in a hexagon (percentage
+// coordinates within the web container) so they read as a network.
+const WEB_NODES = [
+  { x: 50, y: 10 },
+  { x: 84.64, y: 30 },
+  { x: 84.64, y: 70 },
+  { x: 50, y: 90 },
+  { x: 15.36, y: 70 },
+  { x: 15.36, y: 30 },
+];
+
+const WEB_CENTER = { x: 50, y: 50 };
 
 export default function Home() {
   return (
@@ -21,7 +38,7 @@ export default function Home() {
           className="absolute inset-0"
           style={{
             clipPath:
-              "polygon(0% 0%, 100% 0%, 100% 100%, 100.00% 100.00%, 99.76% 97.55%, 99.04% 95.12%, 97.85% 92.74%, 96.19% 90.43%, 94.10% 88.22%, 91.57% 86.11%, 88.65% 84.14%, 85.36% 82.32%, 81.72% 80.67%, 77.78% 79.21%, 73.57% 77.95%, 69.13% 76.90%, 64.51% 76.08%, 59.75% 75.48%, 54.90% 75.12%, 50.00% 75.00%, 45.10% 75.12%, 40.25% 75.48%, 35.49% 76.08%, 30.87% 76.90%, 26.43% 77.95%, 22.22% 79.21%, 18.28% 80.67%, 14.64% 82.32%, 11.35% 84.14%, 8.43% 86.11%, 5.90% 88.22%, 3.81% 90.43%, 2.15% 92.74%, 0.96% 95.12%, 0.24% 97.55%, 0.00% 100.00%, 0% 100%)",
+              "polygon(0% 0%, 100% 0%, 100% 100%, 100.00% 100.00%, 99.76% 98.82%, 99.04% 97.66%, 97.85% 96.52%, 96.19% 95.41%, 94.10% 94.34%, 91.57% 93.33%, 88.65% 92.39%, 85.36% 91.51%, 81.72% 90.72%, 77.78% 90.02%, 73.57% 89.42%, 69.13% 88.91%, 64.51% 88.52%, 59.75% 88.23%, 54.90% 88.06%, 50.00% 88.00%, 45.10% 88.06%, 40.25% 88.23%, 35.49% 88.52%, 30.87% 88.91%, 26.43% 89.42%, 22.22% 90.02%, 18.28% 90.72%, 14.64% 91.51%, 11.35% 92.39%, 8.43% 93.33%, 5.90% 94.34%, 3.81% 95.41%, 2.15% 96.52%, 0.96% 97.66%, 0.24% 98.82%, 0.00% 100.00%, 0% 100%)",
           }}
         >
           <Image
@@ -35,16 +52,18 @@ export default function Home() {
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/10" />
         </div>
         {/* Positioned by percentage (not padding) so it tracks the
-            arc's peak — which sits at 25% of the section's height —
+            arc's peak — which sits at 12% of the section's height —
             regardless of viewport size. */}
         <div
           className="absolute inset-x-0 mx-auto flex w-full max-w-6xl flex-col gap-4 px-6 text-center sm:px-16 sm:text-left"
-          style={{ bottom: "32%" }}
+          style={{ bottom: "18%" }}
         >
-          <h1 className="text-4xl font-semibold tracking-tight text-white">
+          <h1
+            className={`${robotoMono.className} text-4xl font-semibold tracking-tight text-white`}
+          >
             Oyate College Access Program
           </h1>
-          <p className="text-lg leading-8 text-zinc-200">
+          <p className={`${robotoMono.className} text-lg leading-8 text-zinc-200`}>
             The goal in this program is to provide each of you with as much
             individual assistance as possible and help you with all aspects
             of the college admissions process from beginning to end!
@@ -54,26 +73,58 @@ export default function Home() {
 
       <main className="flex w-full flex-1 flex-col gap-16 px-6 py-16 sm:px-24">
         <section className="flex flex-col gap-6">
-          <h2 className="text-xl font-semibold text-black dark:text-zinc-50">
-            Everything You Need From...
+          <h2 className={`${nunito.className} text-4xl font-semibold text-black dark:text-zinc-50`}>
+            <span className="border-b-4 border-[#71be41]">Everything You</span>
+            {" Need From..."}
           </h2>
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-            {RESOURCE_SECTIONS.map((section) => (
-              <div key={section.title} className="group [perspective:1000px]">
-                <div className="relative aspect-[7/2] w-full cursor-default transition-transform duration-500 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)]">
-                  <div className="absolute inset-0 flex items-center justify-center rounded-[50%] bg-[#71be41] px-12 text-center [backface-visibility:hidden]">
-                    <span className="text-xl font-semibold text-white">
-                      {section.title}
-                    </span>
-                  </div>
-                  <div className="absolute inset-0 flex items-center justify-center rounded-[50%] bg-[#4f852e] px-12 text-center [backface-visibility:hidden] [transform:rotateY(180deg)]">
-                    <span className="text-lg text-white">
-                      {section.description}
-                    </span>
+          <div className="relative mx-auto h-[460px] w-full max-w-4xl sm:h-[680px]">
+            {/* One spoke per node, all meeting at the center point —
+                that's what reads as a web radiating outward. */}
+            <svg
+              className="absolute inset-0 h-full w-full"
+              viewBox="0 0 100 100"
+              preserveAspectRatio="none"
+            >
+              {WEB_NODES.map((node, i) => (
+                <line
+                  key={i}
+                  x1={node.x}
+                  y1={node.y}
+                  x2={WEB_CENTER.x}
+                  y2={WEB_CENTER.y}
+                  stroke="#71be41"
+                  strokeOpacity="0.45"
+                  strokeWidth="0.8"
+                />
+              ))}
+            </svg>
+            {RESOURCE_SECTIONS.map((section, i) => {
+              const node = WEB_NODES[i];
+              return (
+                <div
+                  key={section.title}
+                  className="group absolute z-10 [perspective:1000px]"
+                  style={{
+                    left: `${node.x}%`,
+                    top: `${node.y}%`,
+                    transform: "translate(-50%, -50%)",
+                  }}
+                >
+                  <div className="relative h-28 w-28 cursor-default transition-transform duration-500 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] sm:h-48 sm:w-48">
+                    <div className="absolute inset-0 flex items-center justify-center rounded-full bg-[#71be41] p-3 text-center shadow-md [backface-visibility:hidden]">
+                      <span className={`${nunito.className} text-xs font-bold leading-tight text-white sm:text-base`}>
+                        {section.title}
+                      </span>
+                    </div>
+                    <div className="absolute inset-0 flex items-center justify-center rounded-full bg-[#4f852e] p-3 text-center shadow-md [backface-visibility:hidden] [transform:rotateY(180deg)]">
+                      <span className={`${nunito.className} text-[11px] font-semibold leading-tight text-white sm:text-sm`}>
+                        {section.description}
+                      </span>
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </section>
       </main>
