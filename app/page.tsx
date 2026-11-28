@@ -27,6 +27,31 @@ const WEB_NODES = [
 
 const WEB_CENTER = { x: 50, y: 50 };
 
+// Placeholder testimonials — swap the quote/name for a real student's
+// once you have one, and swap the silhouette icon in the front face
+// below for an actual <Image src="..."> of them.
+const TESTIMONIALS = [
+  {
+    name: "Student A",
+    quote: "Oyate helped me believe I could actually get into my dream school.",
+  },
+  {
+    name: "Student B",
+    quote: "I had no idea where to start with financial aid — now I feel ready.",
+  },
+  {
+    name: "Student C",
+    quote: "My counselor became someone I could really lean on through this process.",
+  },
+];
+
+// Triangle: one on top, two on the bottom.
+const TESTIMONIAL_NODES = [
+  { x: 50, y: 20 },
+  { x: 22, y: 80 },
+  { x: 78, y: 80 },
+];
+
 export default function Home() {
   return (
     <div className="flex flex-col flex-1 items-center bg-background font-sans dark:bg-black">
@@ -152,6 +177,59 @@ export default function Home() {
           >
             Program Info
           </Link>
+        </div>
+      </section>
+
+      <section className="flex w-full flex-col items-center gap-6 bg-background px-6 py-16 dark:bg-black sm:px-16">
+        <h2 className={`${nunito.className} text-3xl font-semibold text-black dark:text-zinc-50`}>
+          Hear From Our Students
+        </h2>
+        <div className="relative mx-auto h-[380px] w-full max-w-2xl sm:h-[440px]">
+          {TESTIMONIALS.map((student, i) => {
+            const node = TESTIMONIAL_NODES[i];
+            return (
+              <div
+                key={student.name}
+                className="group absolute"
+                style={{
+                  left: `${node.x}%`,
+                  top: `${node.y}%`,
+                  transform: "translate(-50%, -50%)",
+                }}
+              >
+                {/* This div's actual width/height grow on hover — using
+                    vmin (percent of the smaller viewport dimension) so
+                    "most of the page" scales with the real viewport,
+                    not a fixed multiplier of the small starting size.
+                    group-hover:z-50 lifts it above the rest of the page
+                    while it's expanded. */}
+                <div className="relative h-24 w-24 [perspective:1000px] transition-all duration-500 group-hover:z-50 group-hover:h-[70vmin] group-hover:w-[70vmin] sm:h-36 sm:w-36">
+                  <div className="absolute inset-0 cursor-default transition-transform duration-500 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)]">
+                    {/* Front: blank profile picture placeholder. Replace
+                        this SVG with <Image src="/students/name.jpg" fill
+                        className="object-cover" /> once a real photo is
+                        ready — the rounded-full + overflow-hidden wrapper
+                        already in place will crop it into a circle. */}
+                    <div className="absolute inset-0 flex items-center justify-center overflow-hidden rounded-full bg-zinc-200 shadow-md [backface-visibility:hidden] dark:bg-zinc-700">
+                      <svg viewBox="0 0 100 100" className="h-16 w-16 transition-all duration-500 group-hover:h-32 group-hover:w-32 sm:h-20 sm:w-20">
+                        <circle cx="50" cy="38" r="18" className="fill-zinc-400 dark:fill-zinc-500" />
+                        <path
+                          d="M15 95c0-19.33 15.67-35 35-35s35 15.67 35 35"
+                          className="fill-zinc-400 dark:fill-zinc-500"
+                        />
+                      </svg>
+                    </div>
+                    {/* Back: quote, revealed on hover */}
+                    <div className="absolute inset-0 flex items-center justify-center rounded-full bg-[#71be41] p-4 text-center shadow-md [backface-visibility:hidden] [transform:rotateY(180deg)] group-hover:p-16">
+                      <span className={`${nunito.className} text-[11px] font-semibold italic leading-tight text-white transition-all duration-500 group-hover:text-2xl sm:text-sm`}>
+                        &ldquo;{student.quote}&rdquo;
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </section>
     </div>
