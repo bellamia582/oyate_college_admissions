@@ -27,7 +27,6 @@ const NAV_LINKS = [
     label: "Finances",
     items: [
       { href: "/finances/timeline", label: "Timeline" },
-      { href: "/finances/checklist", label: "Everything You Need to Know" },
       { href: "/finances/scholarships", label: "Scholarships to Apply To" },
     ],
   },

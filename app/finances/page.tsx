@@ -42,11 +42,38 @@ const AID_TYPES = [
   },
 ];
 
+const DOCUMENTS_NEEDED = [
+  {
+    title: "Social Security Numbers",
+    description: "For you and for your parents, if they have them.",
+  },
+  {
+    title: "Proof of Citizenship or Eligible Noncitizen Status",
+    description:
+      "An Alien Registration Number or other documents, if you aren't a U.S. citizen.",
+  },
+  {
+    title: "W-2 Forms and Other Income Records",
+    description:
+      "Documents showing wages and income, including untaxed income such as child support.",
+  },
+  {
+    title: "Bank Statements and Records of Assets",
+    description:
+      "Balances in checking and savings accounts, plus investments, businesses, or property other than your home.",
+  },
+  {
+    title: "Federal Tax Returns",
+    description:
+      "Your family's tax returns from two years before the school year you're applying for. The FAFSA can transfer most of this information directly from the IRS, but keep copies on hand.",
+  },
+];
+
 const AID_APPLICATIONS = [
   {
     title: "FAFSA",
     description:
-      "Free Application for Federal Student Aid — the main form colleges and the government use to decide how much aid you qualify for. It asks about your family's income and assets, and it opens each fall.",
+      "Free Application for Federal Student Aid is the main form colleges and the government use to decide how much aid you qualify for. It asks about your family's income and assets, and it opens each fall.",
   },
   {
     title: "CSS Profile",
@@ -159,7 +186,27 @@ export default function FinancesPage() {
         </div>
       </section>
 
-      <section className="flex w-full flex-col items-center gap-4 bg-[#2a99cf] px-6 py-16 text-center sm:px-16">
+      <section className="flex w-full flex-col items-center gap-6 bg-[#2a99cf] px-6 py-16 text-center sm:px-16">
+        <h2 className="text-2xl font-semibold text-white">Documents Needed</h2>
+        <div className="grid w-full max-w-4xl grid-cols-1 gap-4 sm:grid-cols-2">
+          {DOCUMENTS_NEEDED.map((item) => (
+            <div
+              key={item.title}
+              className="flex flex-col items-center gap-1 rounded-lg bg-white p-5 text-center"
+            >
+              <span className="font-semibold text-black">{item.title}</span>
+              <span className="text-sm leading-6 text-zinc-600">
+                {item.description}
+              </span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Switched from blue to green here so the alternating pattern
+          still holds now that "Documents Needed" (blue) was inserted
+          before it. */}
+      <section className="flex w-full flex-col items-center gap-4 bg-[#71be41] px-6 py-16 text-center sm:px-16">
         <h2 className="text-2xl font-semibold text-white">Comparing Offers</h2>
         <p className="max-w-2xl text-lg leading-8 text-white">
           Each college that admits you will send a financial aid offer that

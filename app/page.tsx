@@ -37,11 +37,11 @@ const TESTIMONIALS = [
   },
   {
     name: "Student B",
-    quote: "I had no idea where to start with financial aid — now I feel ready.",
+    quote: "__",
   },
   {
     name: "Student C",
-    quote: "My counselor became someone I could really lean on through this process.",
+    quote: "__",
   },
 ];
 
@@ -154,6 +154,12 @@ export default function Home() {
         </section>
       </main>
 
+      {/* 1-inch-wide (w-24 = 6rem = 96px), thin divider centered in the
+          gap via equal padding above and below it. */}
+      <div className="flex w-full justify-center py-8">
+        <div className="h-1 w-24 rounded-full bg-[#2a99cf]" />
+      </div>
+
       <section className="flex w-full flex-col sm:flex-row">
         <div className="relative w-full aspect-[640/446] sm:h-auto sm:flex-1">
           <Image
@@ -179,6 +185,43 @@ export default function Home() {
           </Link>
         </div>
       </section>
+
+      {/* 1-inch-wide (w-24 = 6rem = 96px), thin divider centered in the
+          gap via equal padding above and below it. */}
+      <div className="flex w-full justify-center py-8">
+        <div className="h-1 w-24 rounded-full bg-[#2a99cf]" />
+      </div>
+
+      {/* Three equal columns: headline + name, the photo, then a
+          placeholder third column. All three share the same width and
+          height — the photo uses object-cover so it fills its column
+          completely rather than leaving empty space. */}
+      <section className="flex w-full flex-col sm:flex-row sm:h-[420px]">
+        <div className="flex flex-1 flex-col justify-center gap-4 bg-background p-8 dark:bg-zinc-900 sm:p-12">
+          <h2 className="text-2xl font-semibold text-black dark:text-zinc-50">
+            Meet the Program Director
+          </h2>
+          <p className="text-zinc-600 dark:text-zinc-400">Nan Eileen Mead</p>
+        </div>
+        <div className="relative w-full flex-1 aspect-[640/446] overflow-hidden rounded-lg sm:h-auto sm:aspect-auto">
+          <Image
+            src="/program-director.png"
+            alt="The program director"
+            fill
+            sizes="(min-width: 640px) 33vw, 100vw"
+            className="rounded-lg object-cover"
+          />
+        </div>
+        <div className="flex flex-1 flex-col items-center justify-center gap-4 bg-background p-8 dark:bg-zinc-900 sm:p-12">
+          <p className="text-zinc-600 dark:text-zinc-400">Coming soon</p>
+        </div>
+      </section>
+
+      {/* 1-inch-wide (w-24 = 6rem = 96px), thin divider centered in the
+          gap via equal padding above and below it. */}
+      <div className="flex w-full justify-center py-8">
+        <div className="h-1 w-24 rounded-full bg-[#2a99cf]" />
+      </div>
 
       <section className="flex w-full flex-col items-center gap-6 bg-background px-6 py-16 dark:bg-black sm:px-16">
         <h2 className={`${nunito.className} text-3xl font-semibold text-black dark:text-zinc-50`}>

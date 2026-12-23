@@ -18,12 +18,12 @@ export default function ProgramInfoPage() {
       {/* Each section below is a boxed card at 3/4 page width, alternating
           which side it favors: Our Intention + Application Process sit
           toward the left, Program Overview + Workshops toward the right.
-          Boxes alternate brand green/blue, with the headline sitting on
-          its own white strip so it stands out against the color. */}
+          Boxes alternate brand green/blue, with the headline underlined
+          rather than boxed so it still stands out against the color. */}
 
       <div className="flex w-full justify-start">
         <section className="flex w-full flex-col gap-4 rounded-lg bg-[#71be41] p-8 md:w-3/4">
-          <h2 className="w-fit rounded bg-white px-3 py-1 text-2xl font-semibold text-black">
+          <h2 className="text-2xl font-semibold text-white underline decoration-2 underline-offset-4">
             Our Intention
           </h2>
           <p className="max-w-2xl text-lg leading-8 text-white">
@@ -41,7 +41,7 @@ export default function ProgramInfoPage() {
 
       <div className="flex w-full justify-end">
         <section className="flex w-full flex-col gap-4 rounded-lg bg-[#2a99cf] p-8 md:w-3/4">
-          <h2 className="w-fit rounded bg-white px-3 py-1 text-2xl font-semibold text-black">
+          <h2 className="text-2xl font-semibold text-white underline decoration-2 underline-offset-4">
             Program Overview
           </h2>
           <p className="max-w-2xl text-lg leading-8 text-white">
@@ -62,7 +62,7 @@ export default function ProgramInfoPage() {
 
       <div className="flex w-full justify-start">
         <section className="flex w-full flex-col gap-4 rounded-lg bg-[#71be41] p-8 md:w-3/4">
-          <h2 className="w-fit rounded bg-white px-3 py-1 text-2xl font-semibold text-black">
+          <h2 className="text-2xl font-semibold text-white underline decoration-2 underline-offset-4">
             Application Process
           </h2>
           <span className="w-fit rounded-full bg-white/90 px-2 py-0.5 text-xs font-medium text-black">
@@ -73,7 +73,7 @@ export default function ProgramInfoPage() {
 
       <div className="flex w-full justify-end">
         <section className="flex w-full flex-col gap-4 rounded-lg bg-[#2a99cf] p-8 md:w-3/4">
-          <h2 className="w-fit rounded bg-white px-3 py-1 text-2xl font-semibold text-black">
+          <h2 className="text-2xl font-semibold text-white underline decoration-2 underline-offset-4">
             Workshops
           </h2>
           <span className="w-fit rounded-full bg-white/90 px-2 py-0.5 text-xs font-medium text-black">
