@@ -19,7 +19,6 @@ const NAV_LINKS = [
     label: "College Application",
     items: [
       { href: "/college-application/timeline", label: "Timeline" },
-      { href: "/college-application/picking-colleges", label: "Picking Colleges" },
     ],
   },
   {
@@ -36,7 +35,6 @@ const NAV_LINKS = [
     items: [
       { href: "/testing/signing-up", label: "Signing Up" },
       { href: "/testing/timeline", label: "Timeline" },
-      { href: "/testing/how-to-prepare", label: "How to Prepare" },
     ],
   },
   {
